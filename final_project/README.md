@@ -19,18 +19,32 @@
 - 根据学习目标生成分阶段计划。
 - 估算学习时间。
 - 生成练习题。
+- 预览 Agent 路由计划，展示意图、主题和工具步骤。
+- 以人工确认方式保存学习计划到文件。
+- 运行最小回归评估集。
+- 输出部署健康检查报告。
 - 支持真实模型，也支持 `--fake` 离线演示。
 
 ## 运行
 
 ```bash
-python3 final_project/run.py --fake "我想用一周学会 LangChain Agent，应该怎么安排？"
+python3 final_project/run.py ask --fake "我想用一周学会 LangChain Agent，应该怎么安排？"
 ```
 
 安装为可执行命令后也可以运行：
 
 ```bash
-study-agent --fake "帮我学习 RAG 和 Tool Calling"
+study-agent ask --fake "帮我学习 RAG 和 Tool Calling"
+```
+
+进阶命令：
+
+```bash
+python3 final_project/run.py route "我想学习 RAG 和 Agent，并保存计划"
+python3 final_project/run.py save-plan "# 学习计划\n\n1. 学 RAG\n2. 做 Agent" --output plan.md
+python3 final_project/run.py save-plan "# 学习计划\n\n1. 学 RAG\n2. 做 Agent" --output plan.md --approve
+python3 final_project/run.py evaluate
+python3 final_project/run.py health
 ```
 
 ## 代码结构
@@ -38,8 +52,14 @@ study-agent --fake "帮我学习 RAG 和 Tool Calling"
 ```text
 study_agent/
   agent.py       创建 LangChain Agent
+  approvals.py   Human-in-the-loop 人工确认
   cli.py         命令行入口
+  context.py     上下文工程工具
+  evaluator.py   最小回归评估
+  health.py      部署健康检查
   retriever.py   本地知识库检索
+  router.py      意图识别和工具路由
+  tool_result.py 统一工具返回格式
   tools.py       Agent 可调用工具
 data/
   course_notes.md
@@ -56,6 +76,14 @@ data/
 5. `retriever.py` 从本地课程笔记里找相关片段。
 6. Agent 综合工具结果生成最终回答。
 
+进阶流程还包括：
+
+- `router.py` 在完整调用前预览意图和工具计划。
+- `tool_result.py` 让工具成功和失败都返回统一 JSON。
+- `approvals.py` 对保存文件等外部动作加入人工确认。
+- `evaluator.py` 提供最小回归评估集。
+- `health.py` 检查模型、API Key、Tracing 和运行环境。
+
 ## 和前面章节的对应关系
 
 - `agent.py` 对应第 04、07、09 章。
@@ -63,6 +91,7 @@ data/
 - `tools.py` 对应第 04 和第 09 章。
 - `cli.py` 是把教学代码包装成真实可用程序的入口。
 - `data/course_notes.md` 是最小知识库，后续可替换成数据库或向量库。
+- `router.py`、`approvals.py`、`evaluator.py`、`health.py` 对应第 10-18 章的工程化能力。
 
 ## 设计取舍
 

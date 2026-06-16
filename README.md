@@ -55,7 +55,7 @@ cp .env.example .env
 ```bash
 python3 chapters/01_first_llm/run.py --fake
 python3 chapters/04_tools/run.py --fake
-python3 final_project/run.py --fake "帮我制定一个 LangChain 学习计划"
+python3 final_project/run.py ask --fake "帮我制定一个 LangChain 学习计划"
 ```
 
 ## 课程路线
@@ -78,6 +78,10 @@ python3 final_project/run.py --fake "帮我制定一个 LangChain 学习计划"
 | 12 | Human-in-the-loop | 在高风险动作前加入人工确认 |
 | 13 | Agent 评估 | 用评估集保护 Prompt、工具和检索行为 |
 | 14 | 生产部署 | 梳理配置、观测、安全和回归测试清单 |
+| 15 | 上下文工程 | 按来源、优先级和预算组织模型上下文 |
+| 16 | 状态化工作流 | 把多步 Agent 任务拆成可恢复状态 |
+| 17 | 工具安全权限 | 用 allowlist、风险等级和审批保护工具调用 |
+| 18 | 多 Agent 交接 | 设计角色分工和结构化 handoff |
 
 ## 章节之间的关系
 
@@ -100,6 +104,7 @@ python3 final_project/run.py --fake "帮我制定一个 LangChain 学习计划"
 3. 接着学 Human-in-the-loop，给高风险动作加安全阀。
 4. 然后学 Agent 评估，用回归测试保护迭代质量。
 5. 最后看生产部署清单，理解真实上线还缺哪些工程能力。
+6. 如果要继续做复杂 Agent，再学习上下文工程、状态工作流、工具权限和多 Agent 交接。
 
 这部分内容假设你已经能写基础 Agent，目标是让你从“能跑 Demo”进阶到“能维护真实 Agent 应用”。
 

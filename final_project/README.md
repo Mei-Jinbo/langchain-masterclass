@@ -45,6 +45,10 @@ python3 final_project/run.py save-plan "# 学习计划\n\n1. 学 RAG\n2. 做 Age
 python3 final_project/run.py save-plan "# 学习计划\n\n1. 学 RAG\n2. 做 Agent" --output plan.md --approve
 python3 final_project/run.py evaluate
 python3 final_project/run.py health
+python3 final_project/run.py architecture
+python3 final_project/run.py policy save_plan --env production
+python3 final_project/run.py budget
+python3 final_project/run.py trace-demo "帮我制定 RAG 学习计划"
 ```
 
 ## 代码结构
@@ -52,11 +56,15 @@ python3 final_project/run.py health
 ```text
 study_agent/
   agent.py       创建 LangChain Agent
+  architecture.py 架构组件和依赖边界检查
   approvals.py   Human-in-the-loop 人工确认
   cli.py         命令行入口
   context.py     上下文工程工具
+  events.py      结构化事件日志
   evaluator.py   最小回归评估
   health.py      部署健康检查
+  policy.py      策略配置和工具权限决策
+  reliability.py 可靠性预算
   retriever.py   本地知识库检索
   router.py      意图识别和工具路由
   tool_result.py 统一工具返回格式
@@ -83,6 +91,10 @@ data/
 - `approvals.py` 对保存文件等外部动作加入人工确认。
 - `evaluator.py` 提供最小回归评估集。
 - `health.py` 检查模型、API Key、Tracing 和运行环境。
+- `architecture.py` 检查分层组件和依赖方向。
+- `events.py` 用结构化事件记录请求轨迹。
+- `policy.py` 把工具权限和环境差异抽离成配置策略。
+- `reliability.py` 用预算限制工具次数和成本。
 
 ## 和前面章节的对应关系
 
@@ -92,6 +104,7 @@ data/
 - `cli.py` 是把教学代码包装成真实可用程序的入口。
 - `data/course_notes.md` 是最小知识库，后续可替换成数据库或向量库。
 - `router.py`、`approvals.py`、`evaluator.py`、`health.py` 对应第 10-18 章的工程化能力。
+- `architecture.py`、`events.py`、`policy.py`、`reliability.py` 对应第 19-22 章的架构设计能力。
 
 ## 设计取舍
 
@@ -101,6 +114,14 @@ data/
 - 使用关键词检索讲清楚 RAG 流程，后续可以替换成向量检索。
 - 使用 CLI 而不是 Web UI，让注意力集中在 Agent 逻辑。
 - 保留 `--fake` 模式，让没有 API Key 的读者也能理解运行路径。
+- 架构模块都保持可离线测试，避免架构学习依赖真实模型调用。
+
+## 架构文档
+
+更多架构说明见：
+
+- `docs/architecture.md`
+- `docs/adr/0001-layered-agent-architecture.md`
 
 ## 进阶挑战
 

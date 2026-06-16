@@ -6,6 +6,8 @@ from langgraph.checkpoint.memory import InMemorySaver
 from common.models import get_chat_model
 from final_project.study_agent.tools import TOOLS
 
+# SYSTEM_PROMPT 是 Agent 的工作说明书。
+# 它定义了工具使用策略、回答边界和每次回复的基本要求。
 SYSTEM_PROMPT = """
 你是 LangChain 学习助手机器人，目标是把零基础学习者逐步带到能独立完成 Agent 项目。
 
@@ -19,9 +21,13 @@ SYSTEM_PROMPT = """
 
 
 def build_agent(fake: bool = False):
+    # build_agent 把模型、工具、记忆和系统提示词集中在一个地方。
+    # CLI、测试或未来 Web 服务都可以复用这个函数。
     return create_agent(
         model=get_chat_model(fake=fake),
         tools=TOOLS,
+
+        # InMemorySaver 提供短期会话记忆；生产环境可换成持久化 checkpointer。
         checkpointer=InMemorySaver(),
         system_prompt=SYSTEM_PROMPT,
     )

@@ -13,6 +13,29 @@
 
 LangChain 的 `create_agent(..., response_format=YourSchema)` 可以让最终结果匹配 Pydantic schema。
 
+## 背景知识
+
+自然语言适合给人看，但不适合直接给程序处理。例如模型回复“我建议你先学 Prompt，然后学 Tool，最后做项目”，人能读懂，程序却很难稳定抽取出步骤、时间和结果。
+
+结构化输出就是给模型一个明确的数据契约。Pydantic schema 负责描述字段名、字段类型和字段含义。模型输出后，程序可以把它当作普通对象继续使用。
+
+这对 Agent 很重要，因为 Agent 常常不只是“回答一句话”，还要把结果交给后续系统，例如生成任务、写入数据库、展示在前端表格里。
+
+## 本章代码路线
+
+1. 用 `StudyStep` 描述单个学习步骤。
+2. 用 `StudyPlan` 描述完整学习计划。
+3. 把 `StudyPlan` 传给 `create_agent` 的 `response_format`。
+4. 从结果中读取 `structured_response`。
+
+## 适合结构化输出的场景
+
+- 表单信息抽取
+- 内容分类和标签生成
+- 学习计划、旅行计划、任务计划
+- 多 Agent 协作中的中间结果
+- 需要前端展示的 JSON 数据
+
 ## 运行
 
 ```bash
@@ -24,3 +47,7 @@ python3 chapters/05_structured_output/run.py "我要三天学会 LangChain Agent
 ## 练习
 
 给 `StudyPlan` 加一个字段 `risk: str`，让模型指出学习计划最大的风险。
+
+## 常见误区
+
+结构化输出不是 100% 消除错误。它能显著提升可控性，但字段设计仍然要简单清晰。字段越复杂，模型越容易填错。
